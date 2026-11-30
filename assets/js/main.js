@@ -428,6 +428,66 @@ if(navClose) navClose.addEventListener('click',()=>{ham.classList.remove('open')
 // ── LANGUAGE SELECTOR ─────────────────────────
 const langBtns=document.querySelectorAll('.lang-btn[data-lang]');
 let lang='es';
+let textAnimationReady=false;
+
+// Reusable text animation: exact timing and character set from the VISUALS intro.
+const TEXT_GLITCH_CHARS='█▓▒░|/\\#@%';
+const animatedTextElements=Array.from(document.querySelectorAll('[data-text-animation]'));
+
+function textAnimationPlainText(html){
+  const template=document.createElement('template');
+  template.innerHTML=html.replace(/<br\s*\/?>/gi,'\n');
+  return template.content.textContent||'';
+}
+
+function positionTextAnimation(el){
+  const sizer=el.querySelector('.text-animation-sizer');
+  const output=el.querySelector('.text-animation-output');
+  if(!sizer||!output)return;
+  output.style.left=`${sizer.offsetLeft}px`;
+  output.style.top=`${sizer.offsetTop}px`;
+  output.style.width=`${sizer.offsetWidth}px`;
+}
+
+function prepareTextAnimation(el,targetHTML){
+  if(el._textAnimationTimer)clearInterval(el._textAnimationTimer);
+  delete el._textAnimationTimer;
+  el._textAnimationHTML=targetHTML;
+  el._textAnimationText=textAnimationPlainText(targetHTML);
+  el._textAnimationDone=false;
+  el.innerHTML=`<span class="text-animation-sizer">${targetHTML}</span><span class="text-animation-output" aria-hidden="true"></span>`;
+  positionTextAnimation(el);
+}
+
+function playTextAnimation(el){
+  if(el._textAnimationDone)return;
+  if(el._textAnimationTimer)clearInterval(el._textAnimationTimer);
+  positionTextAnimation(el);
+  const output=el.querySelector('.text-animation-output');
+  const text=el._textAnimationText||'';
+  if(!output){
+    el.innerHTML=el._textAnimationHTML||'';
+    el._textAnimationDone=true;
+    return;
+  }
+  let i=0;
+  el._textAnimationTimer=setInterval(()=>{
+    const glitch=Math.random()>.65?TEXT_GLITCH_CHARS[Math.random()*TEXT_GLITCH_CHARS.length|0]:'';
+    output.textContent=text.slice(0,i)+glitch+(i<text.length?'_':'');
+    if(Math.random()>.4)i++;
+    if(i>text.length){
+      clearInterval(el._textAnimationTimer);
+      delete el._textAnimationTimer;
+      el.innerHTML=el._textAnimationHTML||'';
+      el._textAnimationDone=true;
+    }
+  },38);
+}
+
+function elementIsVisible(el){
+  const rect=el.getBoundingClientRect();
+  return rect.top<window.innerHeight&&rect.bottom>0;
+}
 
 function applyLang(l){
   lang=l;
@@ -439,39 +499,27 @@ function applyLang(l){
   });
   try{localStorage.setItem('nightshot-lang',l)}catch(e){}
   document.querySelectorAll('[data-es]').forEach(el=>{
-    if(el.hasAttribute('data-language-cipher')||el.classList.contains('inst-title')||el.classList.contains('sec-title')) return;
+    if(el.hasAttribute('data-text-animation'))return;
     const val=el.dataset[l];
-    if(!val) return;
+    if(typeof val!=='string')return;
     if(el instanceof HTMLImageElement){el.alt=val;return;}
     if(el instanceof HTMLVideoElement){el.setAttribute('aria-label',val);return;}
     el.innerHTML=val;
   });
-  // cipher decode on section titles
-  document.querySelectorAll('.inst-title[data-es],.sec-title[data-es],[data-language-cipher]').forEach(el=>{
-    const glitchKey='glitch'+l.charAt(0).toUpperCase()+l.slice(1);
-    const val=el.dataset[l]||el.dataset[glitchKey];
-    if(val) cipherDecode(el,val);
+  const ariaKey='aria'+l.charAt(0).toUpperCase()+l.slice(1);
+  document.querySelectorAll('[data-aria-es]').forEach(el=>{
+    const val=el.dataset[ariaKey];
+    if(val)el.setAttribute('aria-label',val);
   });
-  // update cta-title glitch pseudo-element text
-  const ctaTitle=document.querySelector('.cta-title');
-  if(ctaTitle){
-    const t=ctaTitle.dataset[l]||ctaTitle.textContent.trim();
-    ctaTitle.dataset.text=t;
-    ctaTitle.textContent=t;
-  }
-  // update glitch intros and retrigger if visible
-  document.querySelectorAll('.sec-intro:not([data-language-cipher])').forEach(el=>{
-    const key='glitch'+l.charAt(0).toUpperCase()+l.slice(1);
-    if(el.dataset[key]){
-      el.dataset.glitch=el.dataset[key];
-      el.dataset.typed='';
-      const r=el.getBoundingClientRect();
-      if(r.top<window.innerHeight&&r.bottom>0) glitchType(el);
-    }
+  animatedTextElements.forEach(el=>{
+    const value=el.dataset[l];
+    if(typeof value!=='string')return;
+    prepareTextAnimation(el,value);
+    if(textAnimationReady&&elementIsVisible(el))playTextAnimation(el);
   });
+  document.dispatchEvent(new CustomEvent('nightshot:language-change',{detail:{language:l}}));
 }
 
-langBtns.forEach(btn=>btn.addEventListener('click',()=>applyLang(btn.dataset.lang)));
 let savedLang;
 try{savedLang=localStorage.getItem('nightshot-lang')}catch(e){}
 applyLang(savedLang==='en'?'en':'es');
@@ -481,6 +529,13 @@ const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
 },{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const textAnimationObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)playTextAnimation(entry.target)});
+},{threshold:.4});
+animatedTextElements.forEach(el=>textAnimationObserver.observe(el));
+textAnimationReady=true;
+langBtns.forEach(btn=>btn.addEventListener('click',()=>applyLang(btn.dataset.lang)));
 
 // ── ABOUT CAROUSEL ────────────────────────────
 (function(){
@@ -493,57 +548,6 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     slides[cur].classList.add('active');
   },8000);
 })();
-
-// ── CIPHER DECODE (for titles on lang switch) ─
-const TCHARS='█▓▒░|/\\#@%ABCDEFGHIJKLMNOPQRSTUVWXYZ01';
-function cipherDecode(el,newHTML){
-  if(el._languageCipherTimer)clearInterval(el._languageCipherTimer);
-  const plain=newHTML.replace(/<br\s*\/?>/gi,'\n');
-  let frame=0;
-  const total=plain.replace(/\n/g,'').length*1.6+6;
-  const iv=setInterval(function(){
-    frame++;
-    let out='';
-    let revealed=0;
-    for(let i=0;i<plain.length;i++){
-      if(plain[i]==='\n'){out+='<br>';continue;}
-      if(revealed<Math.floor(frame/1.5)){
-        out+=plain[i];revealed++;
-      } else {
-        out+=Math.random()>.35?TCHARS[Math.random()*TCHARS.length|0]:'_';
-        revealed++;
-      }
-    }
-    el.innerHTML=out;
-    if(frame>=total){el.innerHTML=newHTML;clearInterval(iv);delete el._languageCipherTimer;}
-  },32);
-  el._languageCipherTimer=iv;
-}
-
-// ── GLITCH TYPE (once on scroll) ─────────────
-const GCHARS='█▓▒░|/\\#@%';
-function glitchType(el){
-  if(el.dataset.typed==='1') return;
-  el.dataset.typed='1';
-  const text=el.dataset.glitch||'';
-  if(!text) return;
-  let i=0;
-  const iv=setInterval(()=>{
-    const gc2=Math.random()>.65?GCHARS[Math.random()*GCHARS.length|0]:'';
-    el.textContent=text.slice(0,i)+gc2+(i<text.length?'_':'');
-    if(Math.random()>.4) i++;
-    if(i>text.length){el.textContent=text;clearInterval(iv)}
-  },38);
-}
-
-document.querySelectorAll('.sec-intro:not([data-language-cipher])').forEach(el=>{
-  el.dataset.glitch=el.dataset.glitchEs||'';
-});
-
-const glitchObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting) glitchType(e.target)});
-},{threshold:.4});
-document.querySelectorAll('.sec-intro:not([data-language-cipher])').forEach(el=>glitchObs.observe(el));
 
 // ── VISUALS CATEGORY PREVIEW ─────────────────────────────
 (function initVisualsCategoryPreview(){
@@ -986,13 +990,18 @@ document.querySelectorAll('.sec-intro:not([data-language-cipher])').forEach(el=>
     const cameraRight=button.closest('.cam-right');
     const sharedRecIndicator=Array.from(cameraRight?.children||[]).find(child=>child.classList.contains('cam-rec-indicator'));
     const recIndicator=panel?.querySelector('.cam-rec-indicator')||(panel?.classList.contains('wide')?sharedRecIndicator:null);
-    const videoLabel=(button.getAttribute('aria-label')||'video').replace(/^(Play|Pause)\s+/,'');
+    function localizedVideoLabel(){
+      const language=document.documentElement.lang==='en'?'en':'es';
+      return button.dataset['videoLabel'+language.charAt(0).toUpperCase()+language.slice(1)]||'video';
+    }
 
     function syncControl(){
       const isPlaying=!video.paused&&!video.ended;
       const iconSrc=isPlaying?button.dataset.pauseIcon:button.dataset.playIcon;
       if(icon.getAttribute('src')!==iconSrc)icon.setAttribute('src',iconSrc);
-      button.setAttribute('aria-label',`${isPlaying?'Pause':'Play'} ${videoLabel}`);
+      const language=document.documentElement.lang==='en'?'en':'es';
+      const action=language==='en'?(isPlaying?'Pause':'Play'):(isPlaying?'Pausar':'Reproducir');
+      button.setAttribute('aria-label',`${action} ${localizedVideoLabel()}`);
       if(isCameraVideo){
         panel?.classList.toggle('is-playing',isPlaying);
         if(recIndicator){
@@ -1031,6 +1040,7 @@ document.querySelectorAll('.sec-intro:not([data-language-cipher])').forEach(el=>
     video.addEventListener('ended',syncControl);
     video.addEventListener('waiting',syncControl);
     video.addEventListener('camera-video-paused',syncControl);
+    document.addEventListener('nightshot:language-change',syncControl);
     syncControl();
   });
 })();

@@ -98,8 +98,8 @@
   {
     "id": "otras-01",
     "title": {
-      "es": "EACC Museo contemporaneo",
-      "en": "EACC Museo contemporaneo"
+      "es": "EACC Museo Contemporáneo",
+      "en": "EACC Museo Contemporáneo"
     },
     "location": null,
     "year": null,
@@ -116,8 +116,8 @@
         "width": 941,
         "height": 1672,
         "alt": {
-          "es": "Instalación Otras, imagen 01",
-          "en": "Other installations, image 01"
+          "es": "Instalación del proyecto EACC Museo Contemporáneo",
+          "en": "EACC Museo Contemporáneo project installation"
         }
       },
       {
@@ -128,8 +128,8 @@
         "width": 828,
         "height": 1242,
         "alt": {
-          "es": "Imagen adicional del proyecto EACC Museo contemporaneo, 01",
-          "en": "Additional image from the EACC Museo contemporaneo project, 01"
+          "es": "Imagen adicional del proyecto EACC Museo Contemporáneo, 01",
+          "en": "Additional image from the EACC Museo Contemporáneo project, 01"
         }
       },
       {
@@ -140,8 +140,8 @@
         "width": 934,
         "height": 1684,
         "alt": {
-          "es": "Imagen adicional del proyecto EACC Museo contemporaneo, 02",
-          "en": "Additional image from the EACC Museo contemporaneo project, 02"
+          "es": "Imagen adicional del proyecto EACC Museo Contemporáneo, 02",
+          "en": "Additional image from the EACC Museo Contemporáneo project, 02"
         }
       }
     ]
@@ -167,8 +167,8 @@
         "width": 941,
         "height": 1672,
         "alt": {
-          "es": "Instalación Otras, imagen 02",
-          "en": "Other installations, image 02"
+          "es": "Instalación de televisores de Nightshot.rec & Disforia",
+          "en": "Nightshot.rec & Disforia television installation"
         }
       },
       {
@@ -206,8 +206,8 @@
         "width": 941,
         "height": 1672,
         "alt": {
-          "es": "Instalación Otras, imagen 03",
-          "en": "Other installations, image 03"
+          "es": "Instalación multipantalla del proyecto Estotemarea",
+          "en": "Estotemarea multiscreen installation"
         }
       }
     ]
@@ -233,8 +233,8 @@
         "width": 885,
         "height": 1380,
         "alt": {
-          "es": "Instalación Otras, imagen 04",
-          "en": "Other installations, image 04"
+          "es": "Proyecto Experimentación, imagen 01",
+          "en": "Experimentation project, image 01"
         }
       },
       {
@@ -303,13 +303,13 @@
     "id": "montaje-para-rodaje",
     "title": {
       "es": "Montaje para rodaje",
-      "en": "Montaje para rodaje"
+      "en": "Setup for Filming"
     },
     "location": null,
     "year": null,
     "tags": {
-      "es": "agregando señales dijitales a un montaje digital",
-      "en": "agregando señales dijitales a un montaje digital"
+      "es": "Agregando señales digitales a un montaje digital",
+      "en": "Adding digital signals to a digital setup"
     },
     "media": [
       {
@@ -321,7 +321,7 @@
         "height": 1672,
         "alt": {
           "es": "Montaje para rodaje",
-          "en": "Montaje para rodaje"
+          "en": "Setup for filming"
         }
       }
     ]
@@ -335,8 +335,8 @@
     "location": null,
     "year": null,
     "tags": {
-      "es": "CRT COLGADOS, CRT MANEJANDO",
-      "en": "HANGING CRTS, CONTROLLING CRTS"
+      "es": "CRT SUSPENDIDOS, CONTROLANDO CRT",
+      "en": "SUSPENDED CRTS, CONTROLLING CRTS"
     },
     "media": [
       {
@@ -386,8 +386,8 @@
     "location": null,
     "year": null,
     "tags": {
-      "es": "Laser and Visual Sync",
-      "en": "Laser and Visual Sync"
+      "es": "Sincronización de láser y visuales",
+      "en": "Laser and Visual Synchronization"
     },
     "media": [
       {
@@ -413,7 +413,7 @@
     "location": null,
     "year": null,
     "tags": {
-      "es": "Torre de televisores para publicidad de cosmeticos",
+      "es": "Torre de televisores para publicidad de cosméticos",
       "en": "Television tower for cosmetics advertising"
     },
     "media": [
@@ -479,7 +479,7 @@
   function renderImageNavigation(project){
     const gallery=projectGalleries.get(project.id);
     const item=gallery.images[gallery.index];
-    return `<span class="installation-card-preview${gallery.images.length>1?' has-gallery':''}" data-installation-preview>
+    return `<span class="installation-card-preview reveal${gallery.images.length>1?' has-gallery':''}" data-installation-preview>
       <span class="installation-card-media" data-installation-media>${item?renderVisual(item,gallery.index):''}</span>
       <span class="installation-media-controls">
         ${renderIndicators(project.id)}
@@ -492,14 +492,22 @@
     const available=gallery.images
       .map((item,index)=>({item,index}))
       .filter(({index})=>!gallery.invalid.has(index));
-    return `<span class="installation-image-dots" data-installation-dots aria-label="Imágenes del proyecto">
-      ${available.map(({index},position)=>`<button class="installation-image-dot${index===gallery.index?' is-active':''}" type="button" data-installation-dot-index="${index}" aria-label="Imagen ${position+1} de ${available.length}"${index===gallery.index?' aria-current="true"':''}></button>`).join('')}
+    const language=document.documentElement.lang==='en'?'en':'es';
+    const galleryLabels={es:'Imágenes del proyecto',en:'Project images'};
+    return `<span class="installation-image-dots" data-installation-dots aria-label="${galleryLabels[language]}" data-aria-es="${galleryLabels.es}" data-aria-en="${galleryLabels.en}">
+      ${available.map(({index},position)=>{
+        const labels={
+          es:`Imagen ${position+1} de ${available.length}`,
+          en:`Image ${position+1} of ${available.length}`
+        };
+        return `<button class="installation-image-dot${index===gallery.index?' is-active':''}" type="button" data-installation-dot-index="${index}" aria-label="${labels[language]}" data-aria-es="${labels.es}" data-aria-en="${labels.en}"${index===gallery.index?' aria-current="true"':''}></button>`;
+      }).join('')}
     </span>`;
   }
 
   root.innerHTML=orderedIds.map(id=>{
     const project=projects.find(project=>project.id===id);
-    return `<article class="installation-card reveal" id="installation-${project.id}" data-installation-project="${project.id}" aria-labelledby="installation-${project.id}-title">
+    return `<article class="installation-card" id="installation-${project.id}" data-installation-project="${project.id}" aria-labelledby="installation-${project.id}-title">
       ${renderImageNavigation(project)}
       <div class="installation-card-heading"><h3 class="installation-card-title" id="installation-${project.id}-title" ${localizedAttributes(project.title)}>${project.title.es}</h3></div>
       <div class="installation-card-info">${renderMetadata(project)}</div>
@@ -603,7 +611,7 @@
   function copyCard(card){
     const copy=card.cloneNode(true);
     copy.dataset.installationCopy='';
-    copy.classList.remove('reveal');
+    copy.querySelectorAll('.reveal').forEach(element=>element.classList.remove('reveal','in'));
     copy.setAttribute('aria-hidden','true');
     // Copies are pointer-operable, but only original projects appear in the
     // accessibility tree and keyboard order. Never duplicate document IDs.

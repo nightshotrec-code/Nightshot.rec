@@ -33,18 +33,18 @@
 <nav>
   <a href="#hero" class="nav-logo">NIGHTSHOT.<span class="nav-logo-rec">REC</span></a>
   <ul class="nav-links" id="navLinks">
-    <li class="nav-close-wrap"><button class="nav-close" id="navClose" aria-label="Cerrar menú">✕</button></li>
+    <li class="nav-close-wrap"><button class="nav-close" id="navClose" aria-label="Cerrar menú" data-aria-es="Cerrar menú" data-aria-en="Close menu">✕</button></li>
     <li><a href="#installations" data-es="INSTALACIONES" data-en="INSTALLATIONS">INSTALACIONES</a></li>
     <li><a href="#artworks" data-es="VISUALES" data-en="VISUALS">VISUALES</a></li>
     <li><a href="#camera" data-es="CÁMARA" data-en="CAMERA">CÁMARA</a></li>
     <li><a href="#about" data-es="SOBRE MÍ" data-en="ABOUT">SOBRE MÍ</a></li>
   </ul>
   <div class="nav-right">
-    <div class="lang-selector" role="group" aria-label="Seleccionar idioma">
-      <button class="lang-btn button-hover-animation active" id="langEs" type="button" data-lang="es" aria-pressed="true">ES</button>
-      <button class="lang-btn button-hover-animation" id="langEn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="lang-selector" role="group" aria-label="Seleccionar idioma" data-aria-es="Seleccionar idioma" data-aria-en="Select language">
+      <button class="lang-btn active" id="langEs" type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button class="lang-btn" id="langEn" type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <button class="ham" id="ham" aria-label="Menu">
+    <button class="ham" id="ham" aria-label="Abrir menú" data-aria-es="Abrir menú" data-aria-en="Open menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -77,7 +77,7 @@
     <div class="vid-panel">
       <div class="vid-pi">
         <video muted loop playsinline preload="none"><source data-src="assets/media/video/hero/tecnica.webm" type="video/webm"></video>
-        <span class="vid-lbl" data-es="_TECNICA" data-en="_TECHNICAL">_TECNICA</span>
+        <span class="vid-lbl" data-es="_TÉCNICA" data-en="_TECHNIQUE">_TÉCNICA</span>
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@
   <div class="meta-corner meta-tr" aria-hidden="true"><span class="rec-dot"></span>REC<br><span id="coords">34°36'S</span></div>
 
   <p class="hero-eye">
-    <span data-es="Ecosistemas visuales" data-en="Visual ecosystems">Ecosistemas visuales</span>
+    <span class="reveal" data-text-animation data-es="Ecosistemas visuales" data-en="Visual ecosystems">Ecosistemas visuales</span>
   </p>
   <div class="hero-titles">
     <span class="h-title">NIGHTSHOT</span><br>
@@ -95,10 +95,10 @@
   </div>
   <a href="#about" class="nightshot-button button-hover-animation hero-want-rec">
     <span class="hero-want-rec-dot"></span>
-    <span data-es="QUIERO CREAR" data-en="WANT TO REC">QUIERO CREAR</span>
+    <span data-es="QUIERO CREAR" data-en="I WANT TO CREATE">QUIERO CREAR</span>
   </a>
 
-  <a href="#environments" class="hero-down-arrow" aria-label="Ir a la siguiente sección">
+  <a href="#environments" class="hero-down-arrow" aria-label="Ir a la siguiente sección" data-aria-es="Ir a la siguiente sección" data-aria-en="Go to the next section">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 8 12 16 20 8"/></svg>
   </a>
 
@@ -106,13 +106,11 @@
 </section>
 
 <div class="site-grid-stage">
-<!-- MARQUEE -->
-
 <!-- 01 — ENVIRONMENTS -->
 <section id="environments">
   <div class="env-layout">
-    <div class="env-mid-txt reveal">
-      <p data-language-cipher
+    <div class="env-mid-txt">
+      <p
          data-es="NIGHTSHOT.REC diseña entornos, visuales e instalaciones fusionando tecnologías analógicas y digitales."
          data-en="NIGHTSHOT.REC designs environments, visuals and installations by fusing analog and digital technologies.">
         NIGHTSHOT.REC diseña entornos, visuales e instalaciones fusionando tecnologías analógicas y digitales.
@@ -124,10 +122,10 @@
 <!-- 02 — INSTALLATIONS -->
 <section class="installations-content" id="installations" aria-labelledby="installations-title">
   <div class="installations-toolbar"></div>
-  <h2 id="installations-title" class="inst-bottom-title main-section-title-scale main-section-title-reduced" data-language-cipher data-es="INSTALACIONES" data-en="INSTALLATIONS">INSTALACIONES</h2>
-  <p class="sec-intro reveal" data-language-cipher
-     data-glitch-es="Obras físicas ideadas y desarrolladas específicamente para un evento."
-     data-glitch-en="Physical works conceived and developed specifically for an event."></p>
+  <h2 id="installations-title" class="inst-bottom-title main-section-title-scale main-section-title-reduced" data-es="INSTALACIONES" data-en="INSTALLATIONS">INSTALACIONES</h2>
+  <p class="sec-intro reveal" data-text-animation
+     data-es="Obras físicas ideadas y desarrolladas específicamente para un evento."
+     data-en="Physical works conceived and developed specifically for an event."></p>
   <div class="installations-carousel-shell">
     <div class="installations-projects installations-track" data-installations-projects></div>
   </div>
@@ -140,42 +138,42 @@
   <div class="art-layout">
     <div class="art-text">
       <div class="sec-label"><span>03</span><span data-es="VISUALES" data-en="VISUALS">VISUALES</span></div>
-      <h2 class="sec-title reveal main-section-title-scale main-section-title-reduced" data-es="VISUALES" data-en="VISUALS">VISUALES</h2>
+      <h2 class="sec-title main-section-title-scale main-section-title-reduced" data-es="VISUALES" data-en="VISUALS">VISUALES</h2>
 
-      <p class="sec-intro reveal"
-         data-glitch-es="El laboratorio. De aquí nace el lenguaje."
-         data-glitch-en="The laboratory. This is where the language starts."></p>
+      <p class="sec-intro reveal" data-text-animation
+         data-es="El laboratorio. De aquí nace el lenguaje."
+         data-en="The laboratory. This is where the language starts."></p>
 
-      <p class="art-description reveal" data-es="Esta sección reúne piezas visuales, composiciones digitales, procesos experimentales y trabajos audiovisuales desarrollados como parte de la investigación en mis procesos creativos." data-en="This section brings together visual pieces, digital compositions, experimental processes and audiovisual works developed as part of the research in my creative processes.">
-        Esta sección reúne piezas visuales, composiciones digitales, procesos experimentales y trabajos audiovisuales desarrollados como parte de la investigación en mis procesos creativos.
+      <p class="art-description" data-es="Esta sección reúne piezas visuales, composiciones digitales, procesos experimentales y trabajos audiovisuales desarrollados como parte de mi investigación creativa." data-en="This section brings together visual pieces, digital compositions, experimental processes and audiovisual works developed as part of my creative research.">
+        Esta sección reúne piezas visuales, composiciones digitales, procesos experimentales y trabajos audiovisuales desarrollados como parte de mi investigación creativa.
       </p>
-      <div class="tec-cards reveal">
-        <button class="tec-card" type="button" data-visual-preview="live-camera" aria-pressed="false"><span class="tec-card-num">01</span><span class="tec-card-name" data-es="LIVE CAMERA" data-en="LIVE CAMERA">LIVE CAMERA</span></button>
+      <div class="tec-cards">
+        <button class="tec-card" type="button" data-visual-preview="live-camera" aria-pressed="false"><span class="tec-card-num">01</span><span class="tec-card-name" data-es="CÁMARA EN DIRECTO" data-en="LIVE CAMERA">CÁMARA EN DIRECTO</span></button>
         <button class="tec-card" type="button" data-visual-preview="touchdesigner" aria-pressed="false"><span class="tec-card-num">02</span><span class="tec-card-name" data-es="TOUCHDESIGNER" data-en="TOUCHDESIGNER">TOUCHDESIGNER</span></button>
         <button class="tec-card" type="button" data-visual-preview="rescan" aria-pressed="false"><span class="tec-card-num">03</span><span class="tec-card-name" data-es="RESCAN" data-en="RESCAN">RESCAN</span></button>
         <button class="tec-card" type="button" data-visual-preview="video-feedback" aria-pressed="false"><span class="tec-card-num">04</span><span class="tec-card-name" data-es="IA" data-en="AI">IA</span></button>
-        <button class="tec-card" type="button" data-visual-preview="analog-mixers" aria-pressed="false"><span class="tec-card-num">05</span><span class="tec-card-name" data-es="ANALOG MIXERS" data-en="ANALOG MIXERS">ANALOG MIXERS</span></button>
+        <button class="tec-card" type="button" data-visual-preview="analog-mixers" aria-pressed="false"><span class="tec-card-num">05</span><span class="tec-card-name" data-es="MEZCLADORES ANALÓGICOS" data-en="ANALOG MIXERS">MEZCLADORES ANALÓGICOS</span></button>
         <button class="tec-card" type="button" data-visual-preview="favorites" aria-pressed="false"><span class="tec-card-num">06</span><span class="tec-card-name" data-es="FAVORITOS" data-en="FAVORITES">FAVORITOS</span></button>
       </div>
     </div>
 
     <div class="visuals-preview" data-visuals-preview aria-live="polite">
-      <video class="visuals-preview-video" data-visual-media="live-camera" muted loop playsinline preload="metadata" hidden aria-label="Live Camera visual">
+      <video class="visuals-preview-video" data-visual-media="live-camera" muted loop playsinline preload="metadata" hidden aria-label="Visual de cámara en directo" data-es="Visual de cámara en directo" data-en="Live Camera visual">
         <source>
       </video>
-      <video class="visuals-preview-video" data-visual-media="rescan" muted loop playsinline preload="metadata" hidden aria-label="Rescan visual">
+      <video class="visuals-preview-video" data-visual-media="rescan" muted loop playsinline preload="metadata" hidden aria-label="Visual de Rescan" data-es="Visual de Rescan" data-en="Rescan visual">
         <source>
       </video>
-      <video class="visuals-preview-video" data-visual-media="analog-mixers" muted loop playsinline preload="metadata" hidden aria-label="Analog Mixers visual">
+      <video class="visuals-preview-video" data-visual-media="analog-mixers" muted loop playsinline preload="metadata" hidden aria-label="Visual de mezcladores analógicos" data-es="Visual de mezcladores analógicos" data-en="Analog Mixers visual">
         <source>
       </video>
-      <video class="visuals-preview-video" data-visual-media="touchdesigner" muted loop playsinline preload="metadata" hidden aria-label="TouchDesigner visual">
+      <video class="visuals-preview-video" data-visual-media="touchdesigner" muted loop playsinline preload="metadata" hidden aria-label="Visual de TouchDesigner" data-es="Visual de TouchDesigner" data-en="TouchDesigner visual">
         <source>
       </video>
-      <video class="visuals-preview-video" data-visual-media="video-feedback" muted loop playsinline preload="metadata" hidden aria-label="IA visual">
+      <video class="visuals-preview-video" data-visual-media="video-feedback" muted loop playsinline preload="metadata" hidden aria-label="Visual de IA" data-es="Visual de IA" data-en="AI visual">
         <source>
       </video>
-      <video class="visuals-preview-video" data-visual-media="favorites" muted loop playsinline preload="metadata" hidden aria-label="Favoritos visual">
+      <video class="visuals-preview-video" data-visual-media="favorites" muted loop playsinline preload="metadata" hidden aria-label="Visual de favoritos" data-es="Visual de favoritos" data-en="Favorites visual">
         <source>
       </video>
       <div class="hud-corner tl" aria-hidden="true"></div>
@@ -213,12 +211,12 @@
       <div class="hud-corner bl"></div>
       <div class="hud-corner br"></div>
       <div class="cam-copy">
-        <div class="cam-big main-section-title-scale main-section-title-reduced" data-language-cipher data-es="CÁMARA<br>WORKS" data-en="CAMERA<br>WORKS">CAMERA<br>WORKS</div>
+        <div class="cam-big main-section-title-scale main-section-title-reduced" data-es="CAMERA<br>WORKS" data-en="CAMERA<br>WORKS">CAMERA<br>WORKS</div>
         <div class="cam-description">
-          <p class="cam-desc"
+          <p class="cam-desc reveal" data-text-animation
              data-es="No se trata únicamente de registrar un evento o capturar una escena, sino de <strong>construir una mirada</strong>."
              data-en="It is not only about documenting an event or capturing a scene, but about <strong>constructing a point of view</strong>.">No se trata únicamente de registrar un evento o capturar una escena, sino de <strong>construir una mirada</strong>.</p>
-          <p class="cam-services" data-es="Filmmaker · Switch · Streaming · Drone" data-en="Filmmaker · Switch · Streaming · Drone">Filmmaker · Switch · Streaming · Drone</p>
+          <p class="cam-services" data-es="Realización · Mezcla de vídeo · Streaming · Dron" data-en="Filmmaking · Vision Mixing · Streaming · Drone">Realización · Mezcla de vídeo · Streaming · Dron</p>
         </div>
       </div>
     </div>
@@ -229,19 +227,23 @@
         <span class="hud-lbl red"><span class="rec-dot"></span>REC</span>
       </div>
       <div class="cam-panel-stack">
-        <div class="cam-panel wide reveal">
-          <video muted loop playsinline preload="none" data-video-loaded="1">
-            <source src="assets/media/video/camera/BALAKAO-REC%20%C2%BFQUIENES%20SON2_1.webm" type="video/webm">
-            <source src="assets/media/video/camera/BALAKAO-REC%20%C2%BFQUIENES%20SON2_1.mp4" type="video/mp4">
-          </video>
-          <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%201.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="cam-panel wide">
+          <div class="cam-panel-media reveal">
+            <video muted loop playsinline preload="none" data-video-loaded="1">
+              <source src="assets/media/video/camera/BALAKAO-REC%20%C2%BFQUIENES%20SON2_1.webm" type="video/webm">
+              <source src="assets/media/video/camera/BALAKAO-REC%20%C2%BFQUIENES%20SON2_1.mp4" type="video/mp4">
+            </video>
+            <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%201.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
           <div class="cam-video-controls">
             <button type="button"
                     class="cam-video-toggle"
                     data-balakao-video-control
                     data-play-icon="assets/media/images/icons/play.png"
                     data-pause-icon="assets/media/images/icons/pause.png"
-                    aria-label="Play BALAKAO.REC SESSIONS">
+                    aria-label="Reproducir BALAKAO.REC SESSIONS"
+                    data-video-label-es="BALAKAO.REC SESSIONS"
+                    data-video-label-en="BALAKAO.REC SESSIONS">
               <img class="cam-video-toggle-icon"
                    src="assets/media/images/icons/play.png"
                    alt=""
@@ -249,14 +251,16 @@
             </button>
           </div>
           <div class="cam-panel-info">
-            <div class="cam-panel-title">BALAKAO.REC SESSIONS</div>
+            <div class="cam-panel-title" data-es="BALAKAO.REC SESSIONS" data-en="BALAKAO.REC SESSIONS">BALAKAO.REC SESSIONS</div>
           </div>
         </div>
-        <div class="cam-panel reveal">
-          <video muted loop playsinline preload="metadata">
-            <source src="assets/media/video/camera/para%20web%20despues%20de%20touch.webm" type="video/webm">
-          </video>
-          <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%202.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="cam-panel">
+          <div class="cam-panel-media reveal">
+            <video muted loop playsinline preload="metadata">
+              <source src="assets/media/video/camera/para%20web%20despues%20de%20touch.webm" type="video/webm">
+            </video>
+            <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%202.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
           <div class="cam-rec-indicator" aria-hidden="true" data-rec-visible="false">
             <span class="hud-lbl red"><span class="rec-dot"></span>REC</span>
           </div>
@@ -266,7 +270,9 @@
                     data-balakao-video-control
                     data-play-icon="assets/media/images/icons/play.png"
                     data-pause-icon="assets/media/images/icons/pause.png"
-                    aria-label="Play LIVE VISUAL CAMERA">
+                    aria-label="Reproducir LIVE VISUAL CAMERA"
+                    data-video-label-es="CÁMARA DE VISUALES EN DIRECTO"
+                    data-video-label-en="LIVE VISUAL CAMERA">
               <img class="cam-video-toggle-icon"
                    src="assets/media/images/icons/play.png"
                    alt=""
@@ -274,14 +280,16 @@
             </button>
           </div>
           <div class="cam-panel-info">
-            <div class="cam-panel-title">LIVE VISUAL CAMERA</div>
+            <div class="cam-panel-title" data-es="CÁMARA DE VISUALES EN DIRECTO" data-en="LIVE VISUAL CAMERA">CÁMARA DE VISUALES EN DIRECTO</div>
           </div>
         </div>
-        <div class="cam-panel reveal">
-          <video muted loop playsinline preload="metadata">
-            <source src="assets/media/video/camera/Andri%20and%20biondo.webm" type="video/webm">
-          </video>
-          <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%203.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="cam-panel">
+          <div class="cam-panel-media reveal">
+            <video muted loop playsinline preload="metadata">
+              <source src="assets/media/video/camera/Andri%20and%20biondo.webm" type="video/webm">
+            </video>
+            <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%203.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
           <div class="cam-rec-indicator" aria-hidden="true" data-rec-visible="false">
             <span class="hud-lbl red"><span class="rec-dot"></span>REC</span>
           </div>
@@ -291,7 +299,9 @@
                     data-balakao-video-control
                     data-play-icon="assets/media/images/icons/play.png"
                     data-pause-icon="assets/media/images/icons/pause.png"
-                    aria-label="Play DJ SET INSTALLATION">
+                    aria-label="Reproducir INSTALACIÓN PARA DJ SET"
+                    data-video-label-es="INSTALACIÓN PARA DJ SET"
+                    data-video-label-en="DJ SET INSTALLATION">
               <img class="cam-video-toggle-icon"
                    src="assets/media/images/icons/play.png"
                    alt=""
@@ -302,11 +312,13 @@
             <div class="cam-panel-title" data-es="INSTALACIÓN PARA DJ SET" data-en="DJ SET INSTALLATION">INSTALACIÓN PARA DJ SET</div>
           </div>
         </div>
-        <div class="cam-panel reveal">
-          <video class="camera-berklee-video" muted playsinline preload="metadata">
-            <source src="assets/media/video/camera/AQNqpecCiI85n7SgNjLoLO8kfvd7eiXKaLpkrkC7vY1o8WJGnW-MLLAw_iN8-idE9RoEH2tCFRAyTToD-2j8A2YW.webm" type="video/webm">
-          </video>
-          <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%204.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="cam-panel">
+          <div class="cam-panel-media reveal">
+            <video class="camera-berklee-video" muted playsinline preload="metadata">
+              <source src="assets/media/video/camera/AQNqpecCiI85n7SgNjLoLO8kfvd7eiXKaLpkrkC7vY1o8WJGnW-MLLAw_iN8-idE9RoEH2tCFRAyTToD-2j8A2YW.webm" type="video/webm">
+            </video>
+            <img class="camera-video-cover" src="assets/media/images/camera/portada%20videos%204.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </div>
           <div class="cam-rec-indicator" aria-hidden="true" data-rec-visible="false">
             <span class="hud-lbl red"><span class="rec-dot"></span>REC</span>
           </div>
@@ -316,7 +328,9 @@
                     data-balakao-video-control
                     data-play-icon="assets/media/images/icons/play.png"
                     data-pause-icon="assets/media/images/icons/pause.png"
-                    aria-label="Play Clip for Berklee College">
+                    aria-label="Reproducir Clip for Berklee College"
+                    data-video-label-es="Clip para Berklee College"
+                    data-video-label-en="Clip for Berklee College">
               <img class="cam-video-toggle-icon"
                    src="assets/media/images/icons/play.png"
                    alt=""
@@ -324,7 +338,7 @@
             </button>
           </div>
           <div class="cam-panel-info">
-            <div class="cam-panel-title">Clip for Berklee College</div>
+            <div class="cam-panel-title" data-es="Clip para Berklee College" data-en="Clip for Berklee College">Clip para Berklee College</div>
           </div>
         </div>
       </div>
@@ -337,11 +351,11 @@
 <!-- 06 — ABOUT -->
 <section id="about">
   <div>
-    <div class="sec-label"><span>06</span><span data-es="About Nightshot" data-en="About Nightshot">About Nightshot</span></div>
-    <h2 class="about-title reveal" data-es="NIGHT<br>SHOT" data-en="NIGHT<br>SHOT">NIGHT<br>SHOT</h2>
-    <div class="about-text reveal">
-      <p data-es="<strong>NIGHTSHOT.REC</strong> es un proyecto visual de Isidro Knudsen, diseñador multimedia argentino. Enfocado en proyectos temporales, visuales y atmósferas espaciales." data-en="<strong>NIGHTSHOT.REC</strong> is a visual project by Isidro Knudsen, Argentine multimedia designer. Focused on temporary projects, visuals and spatial atmospheres.">
-        <strong>NIGHTSHOT.REC</strong> es un proyecto visual de Isidro Knudsen, diseñador multimedia argentino. Enfocado en proyectos temporales, visuales y atmósferas espaciales.
+    <div class="sec-label"><span>06</span><span class="reveal" data-text-animation data-es="Sobre Nightshot" data-en="About Nightshot">Sobre Nightshot</span></div>
+    <h2 class="about-title" data-es="NIGHT<br>SHOT" data-en="NIGHT<br>SHOT">NIGHT<br>SHOT</h2>
+    <div class="about-text">
+      <p data-es="<strong>NIGHTSHOT.REC</strong> es un proyecto visual de Isidro Knudsen, diseñador multimedia argentino, enfocado en proyectos temporales, visuales y atmósferas espaciales." data-en="<strong>NIGHTSHOT.REC</strong> is a visual project by Isidro Knudsen, an Argentine multimedia designer, focused on temporary projects, visuals, and spatial atmospheres.">
+        <strong>NIGHTSHOT.REC</strong> es un proyecto visual de Isidro Knudsen, diseñador multimedia argentino, enfocado en proyectos temporales, visuales y atmósferas espaciales.
       </p>
       <p data-es="Trabajando entre sistemas digitales y procesos analógicos, NIGHTSHOT desarrolla entornos visuales, instalaciones y obras audiovisuales donde <strong>la luz, la señal, la textura y el espacio</strong> forman parte de un mismo lenguaje." data-en="Working between digital systems and analog processes, NIGHTSHOT develops visual environments, installations and audiovisual works where <strong>light, signal, texture and space</strong> are part of the same language.">
         Trabajando entre sistemas digitales y procesos analógicos, NIGHTSHOT desarrolla entornos visuales, instalaciones y obras audiovisuales donde <strong>la luz, la señal, la textura y el espacio</strong> forman parte de un mismo lenguaje.
@@ -350,7 +364,7 @@
 
     <!-- ADD YOUR PHOTO IN ACTION: <img src="your-photo.jpg" style="width:100%;margin-top:2rem;filter:grayscale(.4) contrast(1.15);border:1px solid rgba(255,255,255,.06)" alt="Nightshot"> -->
 
-    <div class="about-links reveal">
+    <div class="about-links">
       <!-- REPLACE # with your Instagram URL -->
       <a href="https://www.instagram.com/nightshot.rec/" target="_blank" rel="noopener noreferrer" class="about-link" data-es="↗ INSTAGRAM — @nightshot" data-en="↗ INSTAGRAM — @nightshot">↗ INSTAGRAM — @nightshot</a>
 
@@ -369,10 +383,10 @@
     <div class="hud-frame">
       <div class="about-carousel">
         <div class="about-carousel-slide active">
-          <img src="assets/media/images/about/aboutme.webp" alt="Nightshot">
+          <img src="assets/media/images/about/aboutme.webp" alt="Instalación audiovisual de NIGHTSHOT" data-es="Instalación audiovisual de NIGHTSHOT" data-en="NIGHTSHOT audiovisual installation">
         </div>
         <div class="about-carousel-slide">
-          <img class="about-carousel-image-monochrome" src="assets/media/images/about/8D65F5F1-9961-4F31-A182-AFFD95340812.webp" width="1440" height="963" loading="lazy" decoding="async" alt="NIGHTSHOT artist working on live visuals">
+          <img class="about-carousel-image-monochrome" src="assets/media/images/about/8D65F5F1-9961-4F31-A182-AFFD95340812.webp" width="1440" height="963" loading="lazy" decoding="async" alt="Artista de NIGHTSHOT trabajando con visuales en directo" data-es="Artista de NIGHTSHOT trabajando con visuales en directo" data-en="NIGHTSHOT artist working on live visuals">
         </div>
       </div>
       <div class="hud-grid"></div>
@@ -403,8 +417,8 @@
 <!-- CONTACT -->
 <section id="contact">
   <p class="cta-pre"><span class="rec-dot"></span><span data-es="Iniciá un proyecto" data-en="Start a project">Iniciá un proyecto</span></p>
-  <h2 class="cta-title reveal" data-text="HABLEMOS" data-es="HABLEMOS" data-en="LET'S TALK">HABLEMOS</h2>
-  <div class="cta-actions reveal">
+  <h2 class="cta-title" data-es="HABLEMOS" data-en="LET'S TALK">HABLEMOS</h2>
+  <div class="cta-actions">
     <a href="mailto:easy@nightshotrec.com" class="cta-link">
       <span class="rec-dot"></span>easy@nightshotrec.com
     </a>
