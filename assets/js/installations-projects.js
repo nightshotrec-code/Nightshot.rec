@@ -403,6 +403,45 @@
         }
       }
     ]
+  },
+  {
+    "id": "crt-tower",
+    "title": {
+      "es": "CRT TOWER",
+      "en": "CRT TOWER"
+    },
+    "location": null,
+    "year": null,
+    "tags": {
+      "es": "Torre de televisores para publicidad de cosmeticos",
+      "en": "Television tower for cosmetics advertising"
+    },
+    "media": [
+      {
+        "type": "image",
+        "phase": "02",
+        "src": "assets/media/images/instalations/CB6F1943-FE9B-4AD9-B44E-5FBE5FDCD45A (1).webp",
+        "fallback": "assets/media/images/instalations/CB6F1943-FE9B-4AD9-B44E-5FBE5FDCD45A (1).webp",
+        "width": 1179,
+        "height": 2096,
+        "alt": {
+          "es": "Vista vertical de una torre de televisores CRT para una campaña de cosméticos",
+          "en": "Vertical view of a CRT television tower for a cosmetics campaign"
+        }
+      },
+      {
+        "type": "image",
+        "phase": "01",
+        "src": "assets/media/images/instalations/Imagen de ChatGPT 29 nov 2026, 23_02_00.webp",
+        "fallback": "assets/media/images/instalations/Imagen de ChatGPT 29 nov 2026, 23_02_00.webp",
+        "width": 1086,
+        "height": 1448,
+        "alt": {
+          "es": "Torre de televisores CRT mostrando composiciones audiovisuales",
+          "en": "Tower of CRT televisions displaying audiovisual compositions"
+        }
+      }
+    ]
   }
 ];
 
