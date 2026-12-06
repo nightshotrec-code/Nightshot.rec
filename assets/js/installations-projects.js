@@ -209,6 +209,16 @@
           "es": "Instalación multipantalla del proyecto Estotemarea",
           "en": "Estotemarea multiscreen installation"
         }
+      },
+      {
+        "type": "image",
+        "phase": "04",
+        "src": "assets/media/images/instalations/Cantante%20de%20rock%20entre%20luces%20ne%C3%B3n.webp",
+        "fallback": "assets/media/images/instalations/Cantante%20de%20rock%20entre%20luces%20ne%C3%B3n.webp",
+        "alt": {
+          "es": "Cantante de rock entre luces neón — Estotemarea",
+          "en": "Rock singer among neon lights — Estotemarea"
+        }
       }
     ]
   },
@@ -451,7 +461,8 @@
 
   function renderVisual(item,imageIndex){
     const language=document.documentElement.lang==='en'?'en':'es';
-    const img=`<img src="${item.fallback}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async" draggable="false" alt="${item.alt[language]}" data-installation-image-index="${imageIndex}" ${localizedAttributes(item.alt)}>`;
+    const dimensions=item.width&&item.height?` width="${item.width}" height="${item.height}"`:'';
+    const img=`<img src="${item.fallback}"${dimensions} loading="lazy" decoding="async" draggable="false" alt="${item.alt[language]}" data-installation-image-index="${imageIndex}" ${localizedAttributes(item.alt)}>`;
     return item.src===item.fallback?img:`<picture><source srcset="${item.src}" type="image/webp">${img}</picture>`;
   }
 
