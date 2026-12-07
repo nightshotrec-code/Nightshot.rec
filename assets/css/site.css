@@ -253,6 +253,7 @@ section{padding:8rem 3rem;position:relative}
 .installation-card-preview{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:#050505;border:1px solid rgba(255,255,255,.16)}
 .installation-card-media,.installation-card-preview picture,.installation-card-preview img{display:block;width:100%;height:100%}
 .installation-card-preview img{object-fit:cover;filter:grayscale(.55) contrast(1.05);transition:filter .45s ease,transform .7s cubic-bezier(.2,.75,.2,1);-webkit-user-drag:none}
+.installation-card[data-installation-project="otras-03"] .installation-card-preview img[data-installation-image-index="1"]{object-position:center 20%}
 .installation-card[data-installation-project="crt-tower"] .installation-card-preview img[data-installation-image-index="1"]{object-position:46% center;transform:translate(-4%,-5%) scale(1.3)}
 .installation-card[data-installation-project="under-house"] .installation-card-preview img[data-installation-image-index="2"]{object-position:center 30%}
 .installation-media-controls{position:absolute;z-index:2;bottom:.55rem;left:50%;display:flex;align-items:center;gap:.65rem;transform:translateX(-50%)}
