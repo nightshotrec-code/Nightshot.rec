@@ -213,13 +213,6 @@
       {
         "type": "image",
         "phase": "04",
-<<<<<<< HEAD
-        "src": "assets/media/images/instalations/Cantante%20de%20rock%20entre%20luces%20ne%C3%B3n.webp",
-        "fallback": "assets/media/images/instalations/Cantante%20de%20rock%20entre%20luces%20ne%C3%B3n.webp",
-        "alt": {
-          "es": "Cantante de rock entre luces neón — Estotemarea",
-          "en": "Rock singer among neon lights — Estotemarea"
-=======
         "label": {
           "es": "RESULTADO",
           "en": "RESULT"
@@ -243,7 +236,6 @@
         "alt": {
           "es": "Instalación audiovisual de monitores estáticos del proyecto Estotemarea",
           "en": "Audiovisual installation of static monitors from the Estotemarea project"
->>>>>>> daed5b3 (Update NIGHTSHOT website)
         }
       }
     ]
